@@ -18,7 +18,18 @@ mod `nixos-comparison`/`debian-comparison`.
   nævner allerede dengang at SELinux-afhængige kontroller ikke er anvendelige på NixOS.
 - To reelle, aktive community-/statslige hærdningsprojekter findes (`nix-mineral`, alpha; SécurixOS
   fra det franske DINUM, ANSSI-baseret, med rigtige udgivelser op til v0.11-beta2) — hærdning sker
-  altså faktisk på NixOS, blot ikke udtrykt som en CIS/STIG-profil.
+  altså faktisk på NixOS.
+- **Rettelse (2026-12-04):** Der findes en officiel DISA STIG til NixOS, *Anduril NixOS STIG*
+  (V1R3, 2026-09-01, 103 regler: 11 CAT I, 91 CAT II, 1 CAT III,
+  https://www.stigviewer.com/stigs/anduril_nixos). Rettelserne er NixOS-indstillinger
+  (fx `networking.firewall.enable`, `security.auditd.enable`, `services.usbguard.enable`), men
+  tjekkene er manuelle kommandoer uden SCAP/OVAL-indhold. Påstanden om "ingen CIS/STIG for
+  NixOS" holder altså kun for CIS.
+- **Debian-siden, for symmetri:** CIS Debian Linux 13 v1.0.0 findes; ingen DISA STIG til Debian;
+  ComplianceAsCode har kun en kladde-"standard"-profil til Debian 13. Modne CIS-værktøjer:
+  `ovh/debian-cis` (audit/apply, Debian 11–13) og `ansible-lockdown/DEBIAN13-CIS` (+ `-AUDIT`).
+- DAWO-NixOS (det hollandske MinBZK) skulle efter søgeresultater have opt-in-moduler mappet til
+  BIO/NCSC med krydsreferencer til CIS-DIL/ANSSI/STIG; ikke verificeret (siderne gav 404).
 
 ## Hvorfor det er værd at gøre nu
 
@@ -30,6 +41,10 @@ udfald er brugbare, jf. projektets egen regel om at være ærlig, hvis noget ikk
 
 ## Trin
 
+0. **STIG-vinklen (ny, mest lovende):** Gennemgå Anduril NixOS STIG'en mod `nixos/`-konfigurationen
+   regel for regel, og mod tilsvarende Debian-krav via CIS Debian 13 (`ovh/debian-cis` i audit-tilstand).
+   Overvej at udtrykke STIG-tjek som en `nixosTest`, så overholdelse kan bevises i CI frem for
+   tjekkes manuelt (kobling til `01-nixos-tests.md`).
 1. **Vælg værktøj:** `lynis` (har eksplicit NixOS-genkendelse, pakket i nixpkgs, ingen
    distro-specifik profil nødvendig) som primært værktøj. Overvej `dev-sec/cis-dil-benchmark`
    (InSpec-profil for CIS DIL 2.0.0) som sekundært forsøg, med forventning om at en del kontroller

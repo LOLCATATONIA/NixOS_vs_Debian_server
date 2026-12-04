@@ -27,6 +27,10 @@ imperative arbejdsgang som opgaven er skrevet ud fra.
   traditionelt, muterbart filsystem for pakker.
 - **Hærdet kernel-profil indbygget.** NixOS tilbyder `linuxPackages_hardened` og en række
   sikkerhedsorienterede sysctl-indstillinger som simple, deklarative tilvalg.
+  *Senere rettelse:* Fordelen findes ikke længere. NixOS 26.05 fjernede både `profiles/hardened`
+  ("lacks a consistent and transparent baseline or standard") og `linux_hardened`-kernen (manglende
+  vedligehold). Projektets flake følger `nixos-unstable`, så den er heller ikke tilgængelig her.
+  Sysctl-indstillingerne kan stadig sættes deklarativt.
 
 ### Ulemper og risici ved NixOS
 
@@ -38,6 +42,9 @@ imperative arbejdsgang som opgaven er skrevet ud fra.
   hærdningsguides er skrevet med Debian/RHEL-familien som forudsætning (`/etc/sudoers.d/`,
   `/etc/ssh/sshd_config`, standard `auth.log`). Vi kan derfor ikke læne os op ad samme mængde
   velafprøvet praksis.
+  *Senere nuancering:* DISA har siden udgivet en officiel STIG til NixOS (*Anduril NixOS STIG*,
+  V1R3, 2026-09-01, 103 regler), hvor rettelserne er udtrykt direkte som NixOS-indstillinger. En
+  CIS Benchmark til NixOS findes stadig ikke.
 - **Mismatch med opgavens imperative arbejdsgange.** Flere af opgavens delopgaver og
   dokumentationskrav (håndredigering af `/etc/sudoers.d/`, `ufw status verbose`, bash-scripts der
   selv ændrer systemkonfiguration) er skrevet ud fra en imperativ arbejdsgang, som NixOS'

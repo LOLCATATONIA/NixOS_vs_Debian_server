@@ -409,11 +409,13 @@ versioner af alle pakker</td>
 </tr>
 <tr>
 <td>Hærdningsøkosystem (CIS/STIG)</td>
-<td>Officielle CIS Benchmarks og OpenSCAP-profiler findes direkte til
-Debian, klar til brug</td>
-<td>Ingen officielle CIS/STIG-benchmarks for NixOS; tilsvarende hærdning
-skal udtrykkes manuelt i <code>configuration.nix</code>, modul for
-modul</td>
+<td>Officiel CIS Benchmark til Debian 13 med modne værktøjer (fx
+<code>ovh/debian-cis</code>, <code>ansible-lockdown</code>); ingen DISA
+STIG til Debian, og OpenSCAP-indholdet er kun en kladde</td>
+<td>Ingen CIS Benchmark, men en officiel DISA STIG (<em>Anduril NixOS
+STIG</em>, V1R3, 2026), hvor hver rettelse er en linje i
+<code>configuration.nix</code>; tjekkene er manuelle, uden
+SCAP-indhold</td>
 </tr>
 </tbody>
 </table>

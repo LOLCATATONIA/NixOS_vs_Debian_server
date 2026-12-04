@@ -54,7 +54,7 @@ tilgang sammenlignet med den traditionelle, imperative arbejdsgang, som opgaven 
 | Opgraderinger | Kan fejle midtvejs og efterlade systemet i en inkonsistent tilstand | Bygget som en samlet, fuldt evalueret generation før aktivering; en fejlkonfiguration kan rulles tilbage til en tidligere generation ved reboot |
 | Reproducerbarhed | Kræver ekstra værktøj (fx Packer/Ansible) for at være pålideligt reproducerbar | Indbygget via `flake.lock`, som fastlåser præcise versioner af alle pakker |
 | Pakke-integritet | Muterbart filsystem for installerede pakker | Skrivebeskyttet, indholdsadresseret `/nix/store` |
-| Hærdningsøkosystem (CIS/STIG) | Officielle CIS Benchmarks og OpenSCAP-profiler findes direkte til Debian, klar til brug | Ingen officielle CIS/STIG-benchmarks for NixOS; tilsvarende hærdning skal udtrykkes manuelt i `configuration.nix`, modul for modul |
+| Hærdningsøkosystem (CIS/STIG) | Officiel CIS Benchmark til Debian 13 med modne værktøjer (fx `ovh/debian-cis`, `ansible-lockdown`); ingen DISA STIG til Debian, og OpenSCAP-indholdet er kun en kladde | Ingen CIS Benchmark, men en officiel DISA STIG (*Anduril NixOS STIG*, V1R3, 2026), hvor hver rettelse er en linje i `configuration.nix`; tjekkene er manuelle, uden SCAP-indhold |
 
 **CIS Benchmarks** er branchestandard-tjeklister for sikker konfiguration af et givet system;
 **OpenSCAP** er et værktøj, der automatisk kan afprøve en maskine mod sådanne tjeklister; **STIG**
